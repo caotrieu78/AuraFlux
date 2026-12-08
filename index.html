@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aura Flux — Custom software, applied AI and cloud platforms</title>
+  <meta name="description" content="Aura Flux designs, builds and runs custom software, AI features and cloud platforms for teams that have outgrown off-the-shelf tools." />
+  <link rel="icon" href="/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <script>
+    // Decide before first paint whether the intro plays, so the page never flashes.
+    // The intro always opens the page at the top, even on a reload further down.
+    if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro-on");
+      history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+    }
+    // Headlines stay hidden until the Archivo font has arrived, so they never
+    // show in a stand-in font first and then reflow (at most 4 s on a slow line).
+    if (document.fonts && document.fonts.load) {
+      const root = document.documentElement;
+      root.classList.add("fonts-pending");
+      const done = () => root.classList.remove("fonts-pending");
+      Promise.race([
+        Promise.all([document.fonts.load('500 40px "Archivo"'), document.fonts.load('400 17px "Archivo"')]),
+        new Promise((r) => setTimeout(r, 4000)),
+      ]).then(done, done);
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="page-tint" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="intro">
+    <img class="intro-logo" aria-hidden="true" src="/logo-mark.png" alt="" width="1670" height="310" />
+    <button class="intro-skip" type="button" data-i18n="intro.skip">Skip intro</button>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Aura Flux home"><img src="/logo-mark.png" alt="Aura Flux" width="1670" height="310" /></a>
+    <nav aria-label="Main">
+      <div class="nav-links" id="nav-links">
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#approach" data-i18n="nav.approach">How we work</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a class="btn btn-small" href="#contact" data-i18n="cta.start">Start a project</a>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+        <button type="button" data-lang="vi" lang="vi">VI</button>
+        <button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span class="menu-label-open" data-i18n="nav.menu">Menu</span>
+        <span class="menu-label-close" data-i18n="nav.close">Close</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1 class="display" data-i18n="hero.title">Software that keeps moving with your business</h1>
+        <p class="lead" data-i18n="hero.lead">Aura Flux designs, builds and runs custom software, AI features and cloud platforms for teams that have outgrown off‑the‑shelf tools.</p>
+        <div class="actions">
+          <a class="btn" href="#contact" data-i18n="cta.start">Start a project</a>
+          <a class="btn btn-ghost" href="#approach" data-i18n="hero.secondary">See how we work</a>
+        </div>
+      </div>
+      <p class="hint" aria-hidden="true" data-i18n="hero.hint">Drag the mark to turn it. Move near the ring to bend it.</p>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <h2 id="services-title" class="display" data-i18n="services.title">What we build</h2>
+        <p data-i18n="services.intro">Four kinds of work, one team. Hover or focus a line to see how it shapes the orbit.</p>
+      </div>
+      <ul class="service-list">
+        <li><button class="service" data-state="product" aria-expanded="false">
+          <span class="service-name" data-i18n="s1.name">Product engineering</span>
+          <span class="service-meta" data-i18n="s1.meta">Web, mobile, internal tools</span>
+        </button>
+          <div class="service-body"><p data-i18n="s1.body">We take a product from first sketch to production: design, front end, back end and the release pipeline that ships it every week.</p></div>
+        </li>
+        <li><button class="service" data-state="ai" aria-expanded="false">
+          <span class="service-name" data-i18n="s2.name">Applied AI</span>
+          <span class="service-meta" data-i18n="s2.meta">Assistants, search, document automation</span>
+        </button>
+          <div class="service-body"><p data-i18n="s2.body">We add language models where they save real hours — answering customers, reading documents, routing work — with evaluation and guardrails built in.</p></div>
+        </li>
+        <li><button class="service" data-state="cloud" aria-expanded="false">
+          <span class="service-name" data-i18n="s3.name">Cloud &amp; data platforms</span>
+          <span class="service-meta" data-i18n="s3.meta">AWS, GCP, Azure, data pipelines</span>
+        </button>
+          <div class="service-body"><p data-i18n="s3.body">We design infrastructure that scales without surprises on the bill, and data pipelines your analysts can trust.</p></div>
+        </li>
+        <li><button class="service" data-state="modern" aria-expanded="false">
+          <span class="service-name" data-i18n="s4.name">Modernisation</span>
+          <span class="service-meta" data-i18n="s4.meta">Legacy systems, migrations</span>
+        </button>
+          <div class="service-body"><p data-i18n="s4.body">We move ageing systems to a modern stack piece by piece, so the business keeps running while the code underneath changes.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <div class="section-head">
+        <h2 id="approach-title" class="display" data-i18n="approach.title">How a project runs</h2>
+        <p data-i18n="approach.intro">The same four stages every time, so you always know what happens next.</p>
+      </div>
+      <ol class="steps">
+        <li class="step" data-step="0"><span class="step-no">1</span><div><h3 data-i18n="st1.t">Discover</h3><p data-i18n="st1.p">Two weeks with your team to map the problem, the users and the systems already in place. You get a written scope and a fixed price for the first release.</p></div></li>
+        <li class="step" data-step="1"><span class="step-no">2</span><div><h3 data-i18n="st2.t">Shape</h3><p data-i18n="st2.p">Clickable prototypes and a technical plan. We test the riskiest ideas first, before they cost real build time.</p></div></li>
+        <li class="step" data-step="2"><span class="step-no">3</span><div><h3 data-i18n="st3.t">Build</h3><p data-i18n="st3.p">Two‑week cycles with a working demo at the end of each one. You see progress in the product, not in status reports.</p></div></li>
+        <li class="step" data-step="3"><span class="step-no">4</span><div><h3 data-i18n="st4.t">Run</h3><p data-i18n="st4.p">We monitor, support and keep improving what we shipped — or hand it over to your team with documentation and training.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title" class="display" data-i18n="work.title">Recent work</h2>
+        <p data-i18n="work.intro">A few projects from the last year.</p>
+      </div>
+      <div class="work-grid">
+        <article class="case case-wide">
+          <p class="case-sector" data-i18n="c1.sector">Logistics</p>
+          <h3 data-i18n="c1.t">Dispatch platform for a regional freight network</h3>
+          <p data-i18n="c1.p">Replaced spreadsheets and phone calls with live route planning for 400 drivers.</p>
+          <p class="case-result"><strong>38%</strong> <span data-i18n="c1.r">fewer empty kilometres</span></p>
+        </article>
+        <article class="case">
+          <p class="case-sector" data-i18n="c2.sector">Healthcare</p>
+          <h3 data-i18n="c2.t">Clinic intake assistant</h3>
+          <p data-i18n="c2.p">An AI assistant that reads referral letters and fills the intake form for staff to confirm.</p>
+          <p class="case-result"><strong>6 min</strong> <span data-i18n="c2.r">saved per patient</span></p>
+        </article>
+        <article class="case">
+          <p class="case-sector" data-i18n="c3.sector">Retail</p>
+          <h3 data-i18n="c3.t">Point‑of‑sale migration</h3>
+          <p data-i18n="c3.p">Moved 120 stores from a 15‑year‑old system to the cloud with no trading day lost.</p>
+          <p class="case-result"><strong>0</strong> <span data-i18n="c3.r">hours of store downtime</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery">
+        <h3 id="gallery-title" class="gallery-title" data-i18n="gallery.title">Inside the projects</h3>
+        <ul class="gallery-grid">
+        <li><button class="gallery-item" type="button" data-index="0">
+          <span class="gallery-media"><img src="/work/dispatch-routes.svg" alt="" data-i18n-alt="g1" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+          <span class="gallery-caption"><span class="gallery-sector" data-i18n="c1.sector"></span><span data-i18n="g1"></span></span>
+        </button></li>
+        <li><button class="gallery-item" type="button" data-index="1">
+          <span class="gallery-media"><img src="/work/dispatch-driver.svg" alt="" data-i18n-alt="g2" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+          <span class="gallery-caption"><span class="gallery-sector" data-i18n="c1.sector"></span><span data-i18n="g2"></span></span>
+        </button></li>
+        <li><button class="gallery-item" type="button" data-index="2">
+          <span class="gallery-media"><img src="/work/clinic-intake.svg" alt="" data-i18n-alt="g3" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+          <span class="gallery-caption"><span class="gallery-sector" data-i18n="c2.sector"></span><span data-i18n="g3"></span></span>
+        </button></li>
+        <li><button class="gallery-item" type="button" data-index="3">
+          <span class="gallery-media"><img src="/work/clinic-queue.svg" alt="" data-i18n-alt="g4" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+          <span class="gallery-caption"><span class="gallery-sector" data-i18n="c2.sector"></span><span data-i18n="g4"></span></span>
+        </button></li>
+        <li><button class="gallery-item" type="button" data-index="4">
+          <span class="gallery-media"><img src="/work/pos-checkout.svg" alt="" data-i18n-alt="g5" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+          <span class="gallery-caption"><span class="gallery-sector" data-i18n="c3.sector"></span><span data-i18n="g5"></span></span>
+        </button></li>
+        <li><button class="gallery-item" type="button" data-index="5">
+          <span class="gallery-media"><img src="/work/pos-rollout.svg" alt="" data-i18n-alt="g6" width="1600" height="1000" loading="lazy" decoding="async" /></span>
+          <span class="gallery-caption"><span class="gallery-sector" data-i18n="c3.sector"></span><span data-i18n="g6"></span></span>
+        </button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div>
+          <h2 id="contact-title" class="display" data-i18n="contact.title">Tell us what you want to build</h2>
+          <p data-i18n="contact.lead">We reply within one working day with a few questions and a time to talk.</p>
+          <p class="contact-direct"><span data-i18n="contact.direct">Or write to</span> <a href="mailto:hello@auraflux.com">hello@auraflux.com</a></p>
+          <!-- the 3D mark lands in .lockup-mark; the name runs out beside it, as in the logo -->
+          <div class="lockup" aria-hidden="true">
+            <span class="lockup-mark"></span>
+            <img class="lockup-word" src="/wordmark-white.png" alt="" width="1188" height="116" />
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <label><span data-i18n="f.name">Your name</span><input name="name" autocomplete="name" required /></label>
+          <label><span data-i18n="f.email">Work email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span data-i18n="f.msg">What do you need?</span><textarea name="message" rows="4" required></textarea></label>
+          <button class="btn btn-light" type="submit" data-i18n="f.send">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <footer class="site-footer">
+        <span>© 2026 Aura Flux</span>
+        <a href="#top" data-i18n="footer.top">Back to top</a>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="lightbox" aria-labelledby="lightbox-caption" data-lenis-prevent>
+    <figure>
+      <img class="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-btn lightbox-prev" type="button" data-i18n-label="lb.prev" aria-label="Previous image"><span aria-hidden="true">‹</span></button>
+    <button class="lightbox-btn lightbox-next" type="button" data-i18n-label="lb.next" aria-label="Next image"><span aria-hidden="true">›</span></button>
+    <button class="lightbox-close" type="button" data-i18n="lb.close">Close</button>
+    <p class="lightbox-count" aria-hidden="true"></p>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
